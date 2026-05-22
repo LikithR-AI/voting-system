@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voting Booth | Bharat Vote</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/vote.css">
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <nav class="navbar">
+    <div class="logo"><img class="chakra-icon" src="../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Bharat Vote</div>
+    <div>
+      <span id="voter-name" style="color:#FF9933"></span>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </nav>
+
+  <div class="vote-container">
+    <div class="vote-header">
+      <h1><img class="chakra-icon inline" src="../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Cast Your Vote</h1>
+      <p id="constituency-label">Loading your constituency...</p>
+      <div class="booth-status"><span class="pulse-dot"></span> Secure booth session active</div>
+      <p style="color:red;font-size:13px">⚠️ Your vote is final and cannot be changed</p>
+    </div>
+
+    <div class="candidates-grid" id="candidates-grid">
+      <p>Loading candidates...</p>
+    </div>
+
+    <div class="vote-btn-container">
+      <button class="btn btn-green" onclick="castVote()">✅ Submit Vote</button>
+    </div>
+    <div class="nota-option" onclick="selectNOTA()">
+      NOTA — None of the Above
+    </div>
+    <div id="msg" style="text-align:center;margin-top:16px"></div>
+  </div>
+
+  <script src="../js/api.js?v=3"></script>
+  <script src="../js/vote.js?v=2"></script>
+</body>
+</html>

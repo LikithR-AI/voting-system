@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Indian Online Voting System</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #fff8f0, #f0f4ff);
+    }
+    .hero h1 {
+      font-size: 48px;
+      color: #000080;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: #FF9933; }
+    .hero p {
+      font-size: 20px;
+      color: #555;
+      margin-bottom: 36px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .feature-card .icon { font-size: 40px; margin-bottom: 14px; }
+    .feature-card h3 { color: #000080; margin-bottom: 8px; }
+    .feature-card p { color: #666; font-size: 15px; }
+    .ashok { display: flex; justify-content: center; margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <nav class="navbar">
+    <div class="logo"><img class="chakra-icon" src="../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> भारत वोट | Bharat Vote</div>
+    <div>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="admin/login.html">Admin</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="ashok"><img class="chakra-icon large" src="../assets/ashoka-chakra.svg" alt="Ashoka Chakra"></div>
+    <h1>Vote for <span>India's</span> Future</h1>
+    <p>Secure, transparent, and accessible online voting for every Indian citizen.</p>
+    <div class="hero-btns">
+      <a href="register.html"><button class="btn btn-primary">Register to Vote</button></a>
+      <a href="login.html"><button class="btn btn-green">Already Registered? Login</button></a>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature-card">
+      <div class="icon">🔒</div>
+      <h3>Secure</h3>
+      <p>End-to-end encrypted voting with OTP verification</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📱</div>
+      <h3>Easy to Use</h3>
+      <p>Simple interface accessible from any device</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">✅</div>
+      <h3>One Vote Only</h3>
+      <p>Strict controls ensure each citizen votes once</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">📊</div>
+      <h3>Live Results</h3>
+      <p>Real-time result tracking after polls close</p>
+    </div>
+  </div>
+
+  <div class="tricolor-bar"></div>
+  <footer>
+    <p>Election Commission of India © 2024 | Bharat Vote — Secure Online Voting</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results | Admin</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <style>
+    .result-row {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      gap: 16px;
+    }
+    .result-rank {
+      font-size: 26px;
+      font-weight: 700;
+      color: #FF9933;
+      width: 36px;
+    }
+    .result-info { flex: 1; }
+    .result-info h3 { color: #000080; font-size: 18px; }
+    .result-info p { color: #888; font-size: 13px; }
+    .result-votes {
+      font-size: 22px;
+      font-weight: 700;
+      color: #138808;
+    }
+    .bar { height: 8px; background: #eee; border-radius: 4px; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(to right, #FF9933, #138808); border-radius: 4px; transition: width 1s; }
+    .tabs { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .tab {
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 2px solid #000080;
+      background: white;
+      color: #000080;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .tab.active { background: #000080; color: white; }
+    .party-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+    .party-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      border-top: 4px solid #FF9933;
+    }
+    .party-card .votes { font-size: 28px; font-weight: 700; color: #000080; }
+    .party-card .name { font-size: 14px; color: #888; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <div class="sidebar">
+      <div class="brand"><img class="chakra-icon" src="../../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Admin Panel</div>
+      <nav>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="voters.html">👥 Voters</a>
+        <a href="candidates.html">Candidates</a>
+        <a href="results.html" class="active">📈 Results</a>
+        <a href="#" onclick="adminLogout()">🚪 Logout</a>
+      </nav>
+    </div>
+
+    <div class="admin-content">
+      <h2 style="color:#000080;margin-bottom:8px">📈 Full Election Results</h2>
+      <p style="color:#888;margin-bottom:20px">Live results across all constituencies</p>
+
+      <div class="tabs" id="tabs"></div>
+
+      <h3 style="color:#000080;margin-bottom:16px">Party-wise Vote Summary</h3>
+      <div class="party-summary" id="party-summary"></div>
+
+      <h3 style="color:#000080;margin-bottom:16px" id="constituency-title">Constituency Results</h3>
+      <div id="results-list"><p style="color:#888">Select a constituency above</p></div>
+    </div>
+  </div>
+
+  <script src="../../js/api.js?v=3"></script>
+  <script src="../../js/admin.js"></script>
+  <script>
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    async function loadConstituencyTabs() {
+      const constituencies = await apiGet('/parties/constituencies');
+      const tabsEl = document.getElementById('tabs');
+
+      if (!Array.isArray(constituencies) || !constituencies.length) {
+        tabsEl.innerHTML = '<p style="color:#888">No constituencies found.</p>';
+        return;
+      }
+
+      constituencies.forEach((item, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (i === 0 ? ' active' : '');
+        btn.textContent = item.constituency;
+        btn.title = item.state;
+        btn.onclick = () => {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          loadConstituencyResults(item.state, item.constituency);
+        };
+        tabsEl.appendChild(btn);
+      });
+
+      loadConstituencyResults(constituencies[0].state, constituencies[0].constituency);
+    }
+
+    async function loadConstituencyResults(state, constituency) {
+      document.getElementById('constituency-title').textContent = `Results: ${constituency}, ${state}`;
+      const data = await apiGet(`/votes/results/${apiPath(state, constituency)}`);
+      const container = document.getElementById('results-list');
+
+      if (!Array.isArray(data)) {
+        container.innerHTML = `<p style="color:#888">${escapeHTML(data.error || 'Unable to load results.')}</p>`;
+        return;
+      }
+
+      if (!data.length) {
+        container.innerHTML = '<p style="color:#888">No votes cast yet in this constituency.</p>';
+        return;
+      }
+
+      const maxVotes = data[0].total_votes;
+      container.innerHTML = data.map((r, i) => `
+        <div class="result-row">
+          <div class="result-rank">#${i+1}</div>
+          <div class="result-info">
+            <h3>${escapeHTML(r.name)}</h3>
+            <p>${escapeHTML(r.party)} (${escapeHTML(r.abbreviation)})</p>
+            <div class="bar">
+              <div class="bar-fill" style="width:${maxVotes > 0 ? (r.total_votes/maxVotes)*100 : 0}%"></div>
+            </div>
+          </div>
+          <div class="result-votes">${r.total_votes} votes</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadPartySummary() {
+      const allResults = await apiGet('/admin/results');
+      if (!Array.isArray(allResults)) {
+        document.getElementById('party-summary').innerHTML = `<p style="color:#888">${escapeHTML(allResults.error || 'Unable to load results.')}</p>`;
+        return;
+      }
+      const partyMap = {};
+
+      allResults.forEach(r => {
+        if (Number(r.total_votes || 0) === 0) return;
+        if (!partyMap[r.abbreviation]) {
+          partyMap[r.abbreviation] = { name: r.party, votes: 0 };
+        }
+        partyMap[r.abbreviation].votes += Number(r.total_votes || 0);
+      });
+
+      const container = document.getElementById('party-summary');
+      const sorted = Object.entries(partyMap).sort((a, b) => b[1].votes - a[1].votes);
+
+      container.innerHTML = sorted.length ? sorted.map(([abbr, data]) => `
+        <div class="party-card">
+          <div class="votes">${data.votes}</div>
+          <div class="name">${escapeHTML(abbr)} — ${escapeHTML(data.name)}</div>
+        </div>
+      `).join('') : '<p style="color:#888">No votes recorded yet.</p>';
+    }
+
+    loadConstituencyTabs();
+    loadPartySummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Candidates | Admin</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <style>
+    .filter-bar {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    .filter-bar select, .filter-bar input {
+      padding: 10px 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Rajdhani', sans-serif;
+    }
+    .party-badge {
+      background: #000080;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <div class="sidebar">
+      <div class="brand"><img class="chakra-icon" src="../../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Admin Panel</div>
+      <nav>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="voters.html">👥 Voters</a>
+        <a href="candidates.html" class="active">Candidates</a>
+        <a href="results.html">📈 Results</a>
+        <a href="#" onclick="adminLogout()">🚪 Logout</a>
+      </nav>
+    </div>
+
+    <div class="admin-content">
+      <h2 style="color:#000080;margin-bottom:20px"><img class="chakra-icon inline" src="../../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> All Candidates</h2>
+
+      <div class="filter-bar">
+        <select id="stateFilter" onchange="filterCandidates()">
+          <option value="">All States</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Delhi">Delhi</option>
+          <option value="West Bengal">West Bengal</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Bihar">Bihar</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Telangana">Telangana</option>
+          <option value="Kerala">Kerala</option>
+        </select>
+        <input type="text" id="search" placeholder="Search candidate or party..." oninput="filterCandidates()" />
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Candidate Name</th>
+            <th>Party</th>
+            <th>Constituency</th>
+            <th>State</th>
+            <th>Alliance</th>
+          </tr>
+        </thead>
+        <tbody id="candidates-body">
+          <tr><td colspan="6" style="text-align:center">Loading...</td></tr>
+        </tbody>
+      </table>
+
+      <p id="count" style="margin-top:16px;color:#888;font-size:14px"></p>
+    </div>
+  </div>
+
+  <script src="../../js/api.js?v=3"></script>
+  <script src="../../js/admin.js"></script>
+  <script>
+    let allCandidates = [];
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    async function loadCandidates() {
+      const res = await apiGet('/parties/candidates');
+      allCandidates = Array.isArray(res) ? res : [];
+      renderCandidates(allCandidates);
+    }
+
+    function renderCandidates(list) {
+      const body = document.getElementById('candidates-body');
+      document.getElementById('count').textContent = `Showing ${list.length} candidates`;
+      body.innerHTML = list.map((c, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td><strong>${escapeHTML(c.name)}</strong></td>
+          <td><span class="party-badge">${escapeHTML(c.abbreviation)}</span> ${escapeHTML(c.party_name)}</td>
+          <td>${escapeHTML(c.constituency)}</td>
+          <td>${escapeHTML(c.state)}</td>
+          <td>${escapeHTML(c.alliance || 'Independent')}</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterCandidates() {
+        const state = document.getElementById('stateFilter').value.trim().toLowerCase();
+        const search = (document.getElementById('search').value || '').toLowerCase();
+
+        const filtered = allCandidates.filter(c => {
+          const candidateState = (c.state || '').toString().trim().toLowerCase();
+          const matchState = state ? candidateState === state : true;
+          const matchSearch = (c.name || '').toString().toLowerCase().includes(search) || (c.party_name || '').toString().toLowerCase().includes(search);
+          return matchState && matchSearch;
+        });
+
+      renderCandidates(filtered);
+    }
+
+    loadCandidates();
+  </script>
+</body>
+</html>

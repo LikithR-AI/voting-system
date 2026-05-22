@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results | Bharat Vote</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .results-container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+    h2 { color: #000080; font-size: 28px; margin-bottom: 24px; text-align: center; }
+    .result-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .result-card .rank { font-size: 28px; font-weight: 700; color: #FF9933; width: 40px; }
+    .result-card .info h3 { color: #000080; font-size: 18px; }
+    .result-card .info p { color: #888; font-size: 14px; }
+    .result-card .votes { font-size: 24px; font-weight: 700; color: #138808; }
+    .bar { height: 8px; background: #eee; border-radius: 4px; margin-top: 8px; }
+    .bar-fill { height: 100%; background: linear-gradient(to right, #FF9933, #138808); border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <nav class="navbar">
+    <div class="logo"><img class="chakra-icon" src="../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Bharat Vote</div>
+    <a href="index.html" style="color:white">Home</a>
+  </nav>
+
+  <div class="results-container">
+    <h2>📊 Live Election Results</h2>
+    <div id="results-list"><p style="text-align:center">Loading results...</p></div>
+  </div>
+
+  <script src="../js/api.js?v=3"></script>
+  <script>
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    const state = localStorage.getItem('state') || 'Karnataka';
+    const constituency = localStorage.getItem('constituency') || 'Bangalore South';
+    document.querySelector('h2').textContent = `📊 Results: ${constituency}, ${state}`;
+
+    async function loadResults() {
+      const data = await apiGet(`/votes/results/${apiPath(state, constituency)}`);
+      const container = document.getElementById('results-list');
+      if (!Array.isArray(data)) {
+        container.innerHTML = `<p style="text-align:center;color:#888">${escapeHTML(data.error || 'Unable to load results.')}</p>`;
+        return;
+      }
+
+      if (!data.length) {
+        container.innerHTML = '<p style="text-align:center;color:#888">No votes have been recorded for this constituency yet.</p>';
+        return;
+      }
+      const maxVotes = data[0]?.total_votes || 1;
+      container.innerHTML = data.map((r, i) => `
+        <div class="result-card">
+          <div class="rank">#${i+1}</div>
+          <div class="info" style="flex:1;margin:0 20px">
+            <h3>${escapeHTML(r.name)}</h3>
+            <p>${escapeHTML(r.party)} (${escapeHTML(r.abbreviation)})</p>
+            <div class="bar"><div class="bar-fill" style="width:${(r.total_votes/maxVotes)*100}%"></div></div>
+          </div>
+          <div class="votes">${r.total_votes} votes</div>
+        </div>
+      `).join('');
+    }
+    loadResults();
+  </script>
+</body>
+</html>

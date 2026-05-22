@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Bharat Vote</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="ec-logo"><img class="chakra-icon" src="../assets/ashoka-chakra.svg" alt="Ashoka Chakra"></div>
+      <h2>Voter Registration</h2>
+      <p class="subtitle">Register with your Voter ID details</p>
+
+      <div class="form-group">
+        <label>Voter ID</label>
+        <input type="text" id="voter_id" placeholder="e.g. ABC1234567" />
+      </div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="full_name" placeholder="As per Voter ID card" />
+      </div>
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date" id="dob" />
+      </div>
+      <div class="form-group">
+        <label>State</label>
+        <select id="state">
+          <option value="">Select State</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Delhi">Delhi</option>
+          <option value="West Bengal">West Bengal</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Bihar">Bihar</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Telangana">Telangana</option>
+          <option value="Kerala">Kerala</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Constituency</label>
+        <select id="constituency">
+          <option value="">Select Constituency</option>
+          <option value="Bangalore South">Bangalore South</option>
+          <option value="Bangalore North">Bangalore North</option>
+          <option value="Mysore">Mysore</option>
+          <option value="Gulbarga">Gulbarga</option>
+          <option value="Mumbai North">Mumbai North</option>
+          <option value="Mumbai South">Mumbai South</option>
+          <option value="Pune">Pune</option>
+          <option value="Baramati">Baramati</option>
+          <option value="Lucknow">Lucknow</option>
+          <option value="Kannauj">Kannauj</option>
+          <option value="Amethi">Amethi</option>
+          <option value="Mainpuri">Mainpuri</option>
+          <option value="Varanasi">Varanasi</option>
+          <option value="Chennai Central">Chennai Central</option>
+          <option value="Chennai South">Chennai South</option>
+          <option value="Coimbatore">Coimbatore</option>
+          <option value="Thoothukudi">Thoothukudi</option>
+          <option value="New Delhi">New Delhi</option>
+          <option value="North East Delhi">North East Delhi</option>
+          <option value="West Delhi">West Delhi</option>
+          <option value="Diamond Harbour">Diamond Harbour</option>
+          <option value="Ghatal">Ghatal</option>
+          <option value="Medinipur">Medinipur</option>
+          <option value="Jadavpur">Jadavpur</option>
+          <option value="Kolkata North">Kolkata North</option>
+          <option value="Gandhinagar">Gandhinagar</option>
+          <option value="Porbandar">Porbandar</option>
+          <option value="Navsari">Navsari</option>
+          <option value="Jodhpur">Jodhpur</option>
+          <option value="Jaipur">Jaipur</option>
+          <option value="Tonk">Tonk</option>
+          <option value="Nalanda">Nalanda</option>
+          <option value="Raghopur">Raghopur</option>
+          <option value="Hajipur">Hajipur</option>
+          <option value="Sangrur">Sangrur</option>
+          <option value="Patiala">Patiala</option>
+          <option value="Ludhiana">Ludhiana</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Nalgonda">Nalgonda</option>
+          <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+          <option value="Alappuzha">Alappuzha</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="10-digit mobile number" maxlength="10" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Create a strong password" />
+      </div>
+
+      <div id="msg"></div>
+      <button class="btn btn-primary" onclick="register()">Register & Get OTP</button>
+
+      <div class="link">
+        Already registered? <a href="login.html">Login here</a>
+      </div>
+    </div>
+  </div>
+  <script src="../js/api.js?v=2"></script>
+  <script src="../js/auth.js?v=3"></script>
+</body>
+</html>

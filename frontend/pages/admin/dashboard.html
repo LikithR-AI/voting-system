@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Bharat Vote</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <div class="sidebar">
+      <div class="brand"><img class="chakra-icon" src="../../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Admin Panel</div>
+      <nav>
+        <a href="dashboard.html" class="active">📊 Dashboard</a>
+        <a href="voters.html">👥 Voters</a>
+        <a href="candidates.html">Candidates</a>
+        <a href="results.html">📈 Results</a>
+        <a href="#" onclick="adminLogout()">🚪 Logout</a>
+      </nav>
+    </div>
+
+    <div class="admin-content">
+      <h2 style="color:#000080;margin-bottom:8px">Dashboard Overview</h2>
+      <p style="color:#667085;margin-bottom:24px"><span class="pulse-dot"></span> Live election operations center</p>
+      <div class="stats-grid" id="stats"></div>
+
+      <div class="insight-grid">
+        <div class="insight-panel">
+          <h3 style="color:#000080;margin-bottom:12px">State Turnout</h3>
+          <div id="state-turnout"></div>
+        </div>
+        <div class="insight-panel">
+          <h3 style="color:#000080;margin-bottom:12px">Recent Voter Status</h3>
+          <div id="activity-feed"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../js/api.js"></script>
+  <script src="../../js/admin.js"></script>
+  <script>loadDashboard();</script>
+</body>
+</html>

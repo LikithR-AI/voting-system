@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Voters | Admin</title>
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <style>
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge-yes { background: #e6f9ee; color: #138808; }
+    .badge-no  { background: #fff0f0; color: #cc0000; }
+    .search-bar {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    .search-bar input {
+      padding: 10px 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      width: 300px;
+      font-family: 'Rajdhani', sans-serif;
+    }
+    .search-bar select {
+      padding: 10px 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: 'Rajdhani', sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-layout">
+    <div class="sidebar">
+      <div class="brand"><img class="chakra-icon" src="../../assets/ashoka-chakra.svg" alt="Ashoka Chakra"> Admin Panel</div>
+      <nav>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="voters.html" class="active">👥 Voters</a>
+        <a href="candidates.html">Candidates</a>
+        <a href="results.html">📈 Results</a>
+        <a href="#" onclick="adminLogout()">🚪 Logout</a>
+      </nav>
+    </div>
+
+    <div class="admin-content">
+      <h2 style="color:#000080;margin-bottom:20px">👥 Registered Voters</h2>
+
+      <div class="search-bar">
+        <input type="text" id="search" placeholder="Search by name or voter ID..." oninput="filterVoters()" />
+        <select id="stateFilter" onchange="filterVoters()">
+          <option value="">All States</option>
+          <option value="Karnataka">Karnataka</option>
+          <option value="Maharashtra">Maharashtra</option>
+          <option value="Uttar Pradesh">Uttar Pradesh</option>
+          <option value="Tamil Nadu">Tamil Nadu</option>
+          <option value="Delhi">Delhi</option>
+          <option value="West Bengal">West Bengal</option>
+          <option value="Gujarat">Gujarat</option>
+          <option value="Rajasthan">Rajasthan</option>
+          <option value="Bihar">Bihar</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Telangana">Telangana</option>
+          <option value="Kerala">Kerala</option>
+        </select>
+        <select id="votedFilter" onchange="filterVoters()">
+          <option value="">All Voters</option>
+          <option value="1">Voted</option>
+          <option value="0">Not Voted</option>
+        </select>
+      </div>
+
+      <table id="voters-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Voter ID</th>
+            <th>Full Name</th>
+            <th>State</th>
+            <th>Constituency</th>
+            <th>Verified</th>
+            <th>Voted</th>
+          </tr>
+        </thead>
+        <tbody id="voters-body">
+          <tr><td colspan="7" style="text-align:center">Loading...</td></tr>
+        </tbody>
+      </table>
+
+      <p id="count" style="margin-top:16px;color:#888;font-size:14px"></p>
+    </div>
+  </div>
+
+  <script src="../../js/api.js?v=3"></script>
+  <script src="../../js/admin.js"></script>
+  <script>
+    let allVoters = [];
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[char]);
+    }
+
+    async function loadVoters() {
+      const res = await apiGet('/admin/voters');
+      allVoters = Array.isArray(res) ? res : [];
+      renderVoters(allVoters);
+    }
+
+    function renderVoters(voters) {
+      const body = document.getElementById('voters-body');
+      document.getElementById('count').textContent = `Showing ${voters.length} voters`;
+      body.innerHTML = voters.map((v, i) => `
+        <tr>
+          <td>${i+1}</td>
+          <td><strong>${escapeHTML(v.voter_id)}</strong></td>
+          <td>${escapeHTML(v.full_name)}</td>
+          <td>${escapeHTML(v.state)}</td>
+          <td>${escapeHTML(v.constituency)}</td>
+          <td><span class="badge ${v.is_verified ? 'badge-yes' : 'badge-no'}">${v.is_verified ? '✅ Yes' : '❌ No'}</span></td>
+          <td><span class="badge ${v.has_voted ? 'badge-yes' : 'badge-no'}">${v.has_voted ? '✅ Voted' : '⏳ Pending'}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function filterVoters() {
+      const search = (document.getElementById('search').value || '').toLowerCase();
+      const state = document.getElementById('stateFilter').value.trim().toLowerCase();
+      const voted = document.getElementById('votedFilter').value;
+
+      const filtered = allVoters.filter(v => {
+        const fullName = (v.full_name || '').toString().toLowerCase();
+        const voterId = (v.voter_id || '').toString().toLowerCase();
+        const candidateState = (v.state || '').toString().trim().toLowerCase();
+        const matchSearch = fullName.includes(search) || voterId.includes(search);
+        const matchState = state ? candidateState === state : true;
+        const matchVoted = voted !== '' ? String(v.has_voted) === voted : true;
+        return matchSearch && matchState && matchVoted;
+      });
+
+      renderVoters(filtered);
+    }
+
+    loadVoters();
+  </script>
+</body>
+</html>

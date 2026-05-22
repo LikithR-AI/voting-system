@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ashoka Chakra">
+  <defs>
+    <style>
+      .chakra{fill:none;stroke:#000080;stroke-linecap:round;stroke-linejoin:round}
+      .thin{stroke-width:3}
+      .medium{stroke-width:5}
+      .hub{fill:#000080}
+    </style>
+    <line id="spoke" class="chakra thin" x1="100" y1="100" x2="100" y2="22"/>
+  </defs>
+  <circle class="chakra medium" cx="100" cy="100" r="88"/>
+  <circle class="chakra thin" cx="100" cy="100" r="72"/>
+  <circle class="chakra thin" cx="100" cy="100" r="14"/>
+  <circle class="hub" cx="100" cy="100" r="7"/>
+  <g>
+    <use href="#spoke" transform="rotate(0 100 100)"/>
+    <use href="#spoke" transform="rotate(15 100 100)"/>
+    <use href="#spoke" transform="rotate(30 100 100)"/>
+    <use href="#spoke" transform="rotate(45 100 100)"/>
+    <use href="#spoke" transform="rotate(60 100 100)"/>
+    <use href="#spoke" transform="rotate(75 100 100)"/>
+    <use href="#spoke" transform="rotate(90 100 100)"/>
+    <use href="#spoke" transform="rotate(105 100 100)"/>
+    <use href="#spoke" transform="rotate(120 100 100)"/>
+    <use href="#spoke" transform="rotate(135 100 100)"/>
+    <use href="#spoke" transform="rotate(150 100 100)"/>
+    <use href="#spoke" transform="rotate(165 100 100)"/>
+    <use href="#spoke" transform="rotate(180 100 100)"/>
+    <use href="#spoke" transform="rotate(195 100 100)"/>
+    <use href="#spoke" transform="rotate(210 100 100)"/>
+    <use href="#spoke" transform="rotate(225 100 100)"/>
+    <use href="#spoke" transform="rotate(240 100 100)"/>
+    <use href="#spoke" transform="rotate(255 100 100)"/>
+    <use href="#spoke" transform="rotate(270 100 100)"/>
+    <use href="#spoke" transform="rotate(285 100 100)"/>
+    <use href="#spoke" transform="rotate(300 100 100)"/>
+    <use href="#spoke" transform="rotate(315 100 100)"/>
+    <use href="#spoke" transform="rotate(330 100 100)"/>
+    <use href="#spoke" transform="rotate(345 100 100)"/>
+  </g>
+</svg>
